@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Fundo do Oceano</title>
+  <link rel="stylesheet" href="estilo.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- O oceano inteiro é desenhado aqui -->
+  <canvas class="webgl"></canvas>
+
+  <!-- ===================== ABERTURA ===================== -->
+  <section class="abertura" id="abertura">
+    <p class="abertura__para">para <span id="nomePessoa">você</span>, no seu dia</p>
+    <h1 class="abertura__titulo">Fundo do Oceano</h1>
+    <p class="abertura__sub">eu já te levei pro espaço tantas vezes —<br />hoje, no seu aniversário, eu mergulho no seu.</p>
+    <button class="abertura__botao" id="comecar">Mergulhar</button>
+    <p class="abertura__nota">feliz aniversário · com fones fica melhor</p>
+  </section>
+
+  <!-- ===================== TÍTULO FLUTUANTE ===================== -->
+  <header class="marca" id="marca">
+    <h2 id="marcaTitulo">Fundo do Oceano</h2>
+    <p id="dica">role pra descer · clique no que brilha · cada luz é sua</p>
+  </header>
+
+  <!-- Convite pra descer (some depois do primeiro mergulho) -->
+  <div class="mergulhe" id="mergulhe">role ou arraste pra mergulhar<br />⌄</div>
+
+  <!-- Medidor de profundidade + luzes encontradas -->
+  <div class="medidor" id="medidor">
+    <b id="metros">0 m</b>
+    <span id="zona">a superfície</span>
+    <em id="achadas"></em>
+  </div>
+
+  <!-- Avisos rápidos (conquistas, segredos) -->
+  <div class="aviso" id="aviso"></div>
+
+  <!-- Etiqueta que segue a água-viva em foco -->
+  <div class="rotulo" id="rotulo"></div>
+
+  <!-- ===================== POEMA ===================== -->
+  <div class="poema" id="poema" aria-hidden="true">
+    <button class="poema__fechar" id="fecharPoema" title="Fechar">✕</button>
+    <p class="poema__conta" id="poemaConta">poema 1</p>
+    <h3 class="poema__titulo" id="poemaTitulo">—</h3>
+    <div class="poema__corpo" id="poemaCorpo"></div>
+    <div class="poema__nav">
+      <button class="pnav" id="poemaAnterior">⟵</button>
+      <button class="pnav pnav--texto" id="poemaProximo">próxima água-viva ⟶</button>
+    </div>
+  </div>
+
+  <!-- ===================== A MÚSICA ===================== -->
+  <!-- Sem player na tela: a música só toca, em loop, do arquivo "musica.mp3" -->
+  <audio id="audio" src="musica.mp3" loop preload="auto"></audio>
+
+  <!-- ===================== BOTÃO: DESCER ATÉ A PÉROLA ===================== -->
+  <button class="final" id="botaoFinal">✦ descer até a pérola</button>
+
+  <!-- ===================== A CARTA DO FUNDO ===================== -->
+  <div class="dedicatoria" id="dedicatoria" aria-hidden="true">
+    <div class="dedicatoria__cartao">
+      <button class="dedicatoria__fechar" id="fecharDedicatoria">✕</button>
+      <p class="dedicatoria__olho">a pérola do fundo · para Oceano</p>
+
+      <!-- O espelho da pérola: a câmera frontal mostra ELA dentro da pérola.
+           Só aparece se o navegador liberar a câmera (precisa de https ou localhost). -->
+      <div class="espelho" id="espelho" hidden>
+        <div class="espelho__perola"><video id="videoEspelho" autoplay playsinline muted></video></div>
+        <p class="espelho__legenda">a pérola mais rara deste oceano</p>
+      </div>
+      <p class="dedicatoria__texto" id="dedicatoriaTexto">
+        Eu já te dei galáxias,<br />
+        um sistema solar inteiro,<br />
+        e até Marte eu pintei<br />
+        da minha cor de te amar.<br /><br />
+        Mas hoje é o seu dia —<br />
+        e presente de aniversário<br />
+        não podia ser mais uma viagem pro espaço.<br /><br />
+        Então dessa vez eu desci.<br />
+        Vim até o fundo do seu nome,<br />
+        onde a luz não chega<br />
+        e mesmo assim tudo brilha —<br />
+        porque é isso que você é pra mim, Oceano:<br />
+        o lugar mais profundo que eu conheço<br />
+        e o único onde eu respiro.<br /><br />
+        Feliz aniversário, meu amor.<br />
+        Que a gente mergulhe juntas<br />
+        todos os anos dessa vida inteira<br />
+        que a gente prometeu.<br /><br />
+        Eu já sou sua.<br />
+        Hoje, amanhã<br />
+        e em todas as marés.
+      </p>
+      <p class="dedicatoria__assina" id="dedicatoriaAssina">— sua, da superfície ao fundo · feliz aniversário ✦</p>
+    </div>
+  </div>
+
+  <!-- ===================== A FENDA: O MAR DÁ NAS ESTRELAS ===================== -->
+  <!-- Portal no fundo do oceano que leva pros outros presentes.
+       Os links funcionam quando o servidor roda na pasta "treinos". -->
+  <div class="portal" id="portal" aria-hidden="true">
+    <div class="portal__cartao">
+      <button class="portal__fechar" id="fecharPortal">✕</button>
+      <p class="portal__olho">a fenda na areia · o fundo do mar dá nas estrelas</p>
+      <h3 class="portal__titulo">todos os universos que eu já te dei</h3>
+      <div class="portal__portas">
+        <a class="porta" href="../Memorias/index.html">
+          <span>🌌</span>
+          <b>a galáxia das músicas</b>
+          <i>Dreaming of You</i>
+        </a>
+        <a class="porta" href="../Universo/index.html">
+          <span>🪐</span>
+          <b>o universo da ANAVITÓRIA</b>
+          <i>os álbuns em órbita</i>
+        </a>
+        <a class="porta" href="../Cor de Marte/index.html">
+          <span>🔴</span>
+          <b>Cor de Marte</b>
+          <i>o planeta da cor do que eu sinto</i>
+        </a>
+      </div>
+      <p class="portal__nota">mergulhando fundo o bastante em você, eu sempre chego nas estrelas</p>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
